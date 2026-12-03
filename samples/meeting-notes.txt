@@ -1,0 +1,8 @@
+Weekly sync - product team
+
+Attendees: Alice, Bob, Carol
+Decision: ship the editor MVP on Friday.
+
+Action items:
+Bob - finish the sharing API
+Carol - polish the dashboard empty states

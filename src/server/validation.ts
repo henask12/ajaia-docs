@@ -33,3 +33,18 @@ export const updateShareSchema = z.object({
 });
 
 export const uuidSchema = z.string().uuid("Invalid document id");
+
+export const commentSchema = z.object({
+  body: z.string().trim().min(1, "Comment can't be empty").max(2000, "Comments are limited to 2,000 characters"),
+  quote: z.string().max(500, "Select a shorter passage (500 characters max)").optional(),
+  occurrence: z.number().int().min(0).optional(),
+  prefix: z.string().max(64).optional(),
+  suffix: z.string().max(64).optional(),
+  parentId: z.string().uuid().optional(),
+});
+
+export const resolveSchema = z.object({ resolved: z.boolean() });
+
+export const presenceSchema = z.object({ editing: z.boolean().default(false) });
+
+export const exportFormatSchema = z.enum(["md", "html"], { message: "Format must be md or html" });

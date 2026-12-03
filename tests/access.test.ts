@@ -17,10 +17,12 @@ describe("access rules", () => {
     ]);
   });
 
-  it("keeps viewers read-only", () => {
+  it("keeps viewers read-only, but lets them comment (Google Docs' 'commenter')", () => {
     const access = resolveAccess("alice", "bob", "viewer");
     expect(can(access, "read")).toBe(true);
+    expect(can(access, "comment")).toBe(true);
     expect(can(access, "edit")).toBe(false);
+    expect(can(access, "share")).toBe(false);
   });
 
   it("denies everything without a share", () => {

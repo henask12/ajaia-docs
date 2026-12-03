@@ -1,6 +1,8 @@
 import { sql } from "drizzle-orm";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
+import demo from "./demo-content.json";
 import * as schema from "./schema";
+import type { ShareRole } from "./schema";
 
 export type Db = PgDatabase<PgQueryResultHKT, typeof schema>;
 
@@ -23,29 +25,28 @@ export async function bootstrap(db: Db, seed?: (tx: Db) => Promise<void>) {
   });
 }
 
-const WELCOME_ID = "00000000-0000-4000-8000-000000000001";
-const WELCOME_HTML = `<h1>Welcome to Ajaia Docs</h1>
-<p>This document is owned by <strong>Alice</strong> and shared with <strong>Bob</strong> (can edit) and <strong>Carol</strong> (view only). Switch accounts from the avatar menu to see each perspective.</p>
-<h2>Try this</h2>
-<ul><li><p>Format text with the toolbar or shortcuts: <strong>Ctrl+B</strong>, <em>Ctrl+I</em>, <u>Ctrl+U</u></p></li><li><p>Type <code>#</code> + space for a heading, <code>-</code> + space for a list</p></li><li><p>Import a <code>.txt</code>, <code>.md</code> or <code>.docx</code> file from the dashboard</p></li></ul>
-<ol><li><p>As Alice, share a document with Carol</p></li><li><p>Switch to Carol and find it under “Shared with me”</p></li></ol>
-<blockquote><p>Changes save automatically. Look for the status under the title.</p></blockquote>`;
-
-/** One shared demo document so reviewers see sharing immediately. Runs only on an empty DB. */
+/**
+ * One shared demo document so reviewers see sharing immediately. Runs only on an
+ * empty DB. The same JSON feeds `npm run reset-demo` (scripts/reset-demo.mjs).
+ */
 async function seedDemoContent(db: Db) {
   const existing = await db.select({ id: schema.documents.id }).from(schema.documents).limit(1);
   if (existing.length > 0) return;
-  await db
-    .insert(schema.documents)
-    .values({ id: WELCOME_ID, ownerId: "alice", title: "Welcome to Ajaia Docs", content: WELCOME_HTML })
-    .onConflictDoNothing();
+  const { id, ownerId, title, content, shares } = demo.welcome;
+  await db.insert(schema.documents).values({ id, ownerId, title, content }).onConflictDoNothing();
   await db
     .insert(schema.documentShares)
-    .values([
-      { documentId: WELCOME_ID, userId: "bob", role: "editor" },
-      { documentId: WELCOME_ID, userId: "carol", role: "viewer" },
-    ])
+    .values(shares.map((s) => ({ documentId: id, userId: s.userId, role: s.role as ShareRole })))
     .onConflictDoNothing();
+  await db.insert(schema.documentVersions).values({
+    id: crypto.randomUUID(),
+    documentId: id,
+    version: 1,
+    title,
+    content,
+    authorId: ownerId,
+    label: "Created",
+  });
 }
 
 /** In-memory Postgres (PGlite) — used by tests, no disk or server needed. */

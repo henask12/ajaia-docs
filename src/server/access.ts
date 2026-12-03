@@ -1,7 +1,7 @@
 import type { ShareRole } from "@/db/schema";
 
 export type Access = "owner" | ShareRole;
-export type Action = "read" | "edit" | "share" | "delete";
+export type Action = "read" | "comment" | "edit" | "share" | "delete";
 
 /** Resolve a user's access level to a document. `null` means no access at all. */
 export function resolveAccess(
@@ -13,10 +13,11 @@ export function resolveAccess(
   return shareRole ?? null;
 }
 
+// Viewers can comment but not change content, like Google Docs' "commenter" role.
 const ALLOWED: Record<Access, readonly Action[]> = {
-  owner: ["read", "edit", "share", "delete"],
-  editor: ["read", "edit"],
-  viewer: ["read"],
+  owner: ["read", "comment", "edit", "share", "delete"],
+  editor: ["read", "comment", "edit"],
+  viewer: ["read", "comment"],
 };
 
 export function can(access: Access | null, action: Action): boolean {

@@ -1,7 +1,7 @@
 import { and, desc, eq, sql } from "drizzle-orm";
 import { alias, type PgUpdateSetSource } from "drizzle-orm/pg-core";
 import type { Db } from "@/db";
-import { documents, documentShares, users, type ShareRole } from "@/db/schema";
+import { documents, documentShares, documentVersions, users, type ShareRole } from "@/db/schema";
 import { can, resolveAccess, type Access, type Action } from "./access";
 import { badRequest, conflict, forbidden, notFound } from "./errors";
 import { sanitizeDocHtml } from "./sanitize";
@@ -82,7 +82,7 @@ async function loadWithAccess(db: Db, userId: string, docId: string) {
   return { ...row, access };
 }
 
-async function requireAccess(db: Db, userId: string, docId: string, action: Action) {
+export async function requireAccess(db: Db, userId: string, docId: string, action: Action) {
   const loaded = await loadWithAccess(db, userId, docId);
   if (!can(loaded.access, action)) {
     throw forbidden(
@@ -149,17 +149,72 @@ export async function getDocument(db: Db, userId: string, docId: string): Promis
   };
 }
 
+/** Edits by the same person are grouped into one history entry while they keep going. */
+const SESSION_IDLE_MS = 5 * 60_000; // a 5-minute pause starts a new entry
+const SESSION_MAX_MS = 30 * 60_000; // ...and no single entry spans more than 30 minutes
+
+/**
+ * Record the state of a document after a save. Plain edits coalesce into the author's
+ * current editing session; labelled milestones (created / imported / restored) always
+ * get their own entry.
+ */
+export async function recordVersion(
+  db: Db,
+  snap: { documentId: string; version: number; title: string; content: string; authorId: string; label?: string },
+) {
+  const now = new Date();
+  if (!snap.label) {
+    const [latest] = await db
+      .select()
+      .from(documentVersions)
+      .where(eq(documentVersions.documentId, snap.documentId))
+      .orderBy(desc(documentVersions.updatedAt))
+      .limit(1);
+    const sameSession =
+      latest &&
+      latest.label === null &&
+      latest.authorId === snap.authorId &&
+      now.getTime() - new Date(latest.updatedAt).getTime() < SESSION_IDLE_MS &&
+      now.getTime() - new Date(latest.createdAt).getTime() < SESSION_MAX_MS;
+    if (sameSession) {
+      await db
+        .update(documentVersions)
+        .set({ version: snap.version, title: snap.title, content: snap.content, updatedAt: now })
+        .where(eq(documentVersions.id, latest.id));
+      return;
+    }
+  }
+  await db.insert(documentVersions).values({
+    id: crypto.randomUUID(),
+    documentId: snap.documentId,
+    version: snap.version,
+    title: snap.title,
+    content: snap.content,
+    authorId: snap.authorId,
+    label: snap.label ?? null,
+    createdAt: now,
+    updatedAt: now,
+  });
+}
+
 export async function createDocument(
   db: Db,
   userId: string,
-  input: { title?: string; content?: string },
+  input: { title?: string; content?: string; label?: string },
 ): Promise<DocDetail> {
   const id = crypto.randomUUID();
-  await db.insert(documents).values({
-    id,
-    ownerId: userId,
-    title: input.title?.trim() || "Untitled document",
-    content: sanitizeDocHtml(input.content ?? ""),
+  const title = input.title?.trim() || "Untitled document";
+  const content = sanitizeDocHtml(input.content ?? "");
+  await db.transaction(async (tx) => {
+    await tx.insert(documents).values({ id, ownerId: userId, title, content });
+    await recordVersion(tx as unknown as Db, {
+      documentId: id,
+      version: 1,
+      title,
+      content,
+      authorId: userId,
+      label: input.label ?? "Created",
+    });
   });
   return getDocument(db, userId, id);
 }
@@ -185,11 +240,25 @@ export async function updateDocument(
     input.baseVersion === undefined
       ? eq(documents.id, docId)
       : and(eq(documents.id, docId), eq(documents.version, input.baseVersion));
-  const [row] = await db
-    .update(documents)
-    .set(patch)
-    .where(where)
-    .returning({ updatedAt: documents.updatedAt, version: documents.version });
+  // The write and its history entry commit together.
+  const row = await db.transaction(async (tx) => {
+    const [updated] = await tx.update(documents).set(patch).where(where).returning({
+      updatedAt: documents.updatedAt,
+      version: documents.version,
+      title: documents.title,
+      content: documents.content,
+    });
+    if (updated) {
+      await recordVersion(tx as unknown as Db, {
+        documentId: docId,
+        version: updated.version,
+        title: updated.title,
+        content: updated.content,
+        authorId: userId,
+      });
+    }
+    return updated;
+  });
 
   if (!row) {
     const latest = await getDocument(db, userId, docId);

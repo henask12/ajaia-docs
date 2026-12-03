@@ -1,0 +1,12 @@
+{
+  "welcome": {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "ownerId": "alice",
+    "title": "Welcome to Ajaia Docs",
+    "content": "<h1>Welcome to Ajaia Docs</h1>\n<p>This document is owned by <strong>Alice</strong> and shared with <strong>Bob</strong> (can edit) and <strong>Carol</strong> (view only). Switch accounts from the avatar menu to see each perspective.</p>\n<h2>Try this</h2>\n<ul><li><p>Format text with the toolbar or shortcuts: <strong>Ctrl+B</strong>, <em>Ctrl+I</em>, <u>Ctrl+U</u></p></li><li><p>Type <code>#</code> + space for a heading, <code>-</code> + space for a list</p></li><li><p>Import a <code>.txt</code>, <code>.md</code> or <code>.docx</code> file from the dashboard</p></li></ul>\n<ol><li><p>As Alice, share a document with Carol</p></li><li><p>Switch to Carol and find it under “Shared with me”</p></li></ol>\n<blockquote><p>Changes save automatically. Look for the status under the title.</p></blockquote>",
+    "shares": [
+      { "userId": "bob", "role": "editor" },
+      { "userId": "carol", "role": "viewer" }
+    ]
+  }
+}

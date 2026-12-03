@@ -19,6 +19,6 @@ export const POST = handle(async (req: Request) => {
   if (!(file instanceof File)) throw badRequest("Choose a file to upload");
 
   const { title, html } = await convertUpload(file.name, new Uint8Array(await file.arrayBuffer()));
-  const doc = await createDocument(await getDb(), user.id, { title, content: html });
+  const doc = await createDocument(await getDb(), user.id, { title, content: html, label: `Imported from ${file.name}` });
   return NextResponse.json({ document: doc }, { status: 201 });
 });

@@ -7,7 +7,7 @@ export default function NotFound() {
     <main className="flex flex-1 flex-col items-center justify-center px-6 text-center">
       <Logo />
       <Kicker className="mt-10">Error 404</Kicker>
-      <h1 className="mt-3 text-3xl font-semibold text-white">This document isn&apos;t available</h1>
+      <h1 className="mt-3 text-3xl font-semibold text-strong">This document isn&apos;t available</h1>
       <p className="mt-3 max-w-md text-muted">
         It may have been deleted, or it hasn&apos;t been shared with the account you&apos;re signed in as.
       </p>

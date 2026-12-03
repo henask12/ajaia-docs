@@ -73,7 +73,7 @@ export function CommentsPanel({
             onClick={() => setFilter(id)}
             className={clsx(
               "focus-ring rounded-lg px-2.5 py-1 font-mono text-[11px] transition",
-              filter === id ? "bg-white/10 text-white" : "text-muted hover:text-fg",
+              filter === id ? "bg-overlay/10 text-strong" : "text-muted hover:text-fg",
             )}
           >
             {label}
@@ -178,14 +178,14 @@ function Thread({
       onClick={onActivate}
       className={clsx(
         "cursor-pointer rounded-xl border p-3 transition",
-        active ? "border-amber-300/50 bg-amber-400/[0.06] shadow-[0_0_30px_-12px_rgba(251,191,36,0.6)]" : "border-line bg-white/[0.02] hover:border-line-strong",
+        active ? "border-amber-300/50 bg-amber-400/[0.06] shadow-[0_0_30px_-12px_rgba(251,191,36,0.6)]" : "border-line bg-overlay/[0.02] hover:border-line-strong",
         thread.resolved && "opacity-75",
       )}
     >
       <div
         className={clsx(
           "mb-2 line-clamp-2 border-l-2 pl-2 text-xs",
-          detached ? "border-white/20 text-faint line-through" : "border-amber-300/70 text-amber-100/80",
+          detached ? "border-overlay/20 text-faint line-through" : "border-amber-300/70 text-amber-100/80",
         )}
       >
         “{thread.quote}”
@@ -242,7 +242,7 @@ function Entry({
       <div className="flex items-center gap-2">
         <Avatar name={entry.author.name} color={entry.author.color} size="sm" className="ring-0" />
         <div className="min-w-0 flex-1 leading-tight">
-          <p className="truncate text-[13px] font-medium text-white">{entry.author.name}</p>
+          <p className="truncate text-[13px] font-medium text-strong">{entry.author.name}</p>
           <p className="font-mono text-[10.5px] text-faint">{timeAgo(entry.createdAt)}</p>
         </div>
         {children}

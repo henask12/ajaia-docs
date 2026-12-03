@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { User } from "@/db/schema";
 import { api } from "@/lib/api";
+import { ThemeToggle } from "./theme-toggle";
 import { Avatar, Logo } from "./ui";
 
 export function TopBar({ user, children }: { user: User; children?: React.ReactNode }) {
@@ -16,6 +17,7 @@ export function TopBar({ user, children }: { user: User; children?: React.ReactN
           <Logo />
         </Link>
         <div className="flex min-w-0 flex-1 items-center gap-3">{children}</div>
+        <ThemeToggle />
         <UserMenu user={user} />
       </div>
     </header>
@@ -51,7 +53,7 @@ function UserMenu({ user }: { user: User }) {
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="focus-ring flex items-center gap-2 rounded-full border border-line bg-white/[0.03] py-1 pl-1 pr-3 transition hover:border-line-strong"
+        className="focus-ring flex items-center gap-2 rounded-full border border-line bg-overlay/[0.03] py-1 pl-1 pr-3 transition hover:border-line-strong"
         aria-haspopup="menu"
         aria-expanded={open}
       >
@@ -62,14 +64,14 @@ function UserMenu({ user }: { user: User }) {
       {open && (
         <div role="menu" className="glass surface-solid rise absolute right-0 z-50 mt-2 w-64 rounded-xl p-1.5 shadow-2xl shadow-black/60">
           <div className="px-3 py-2.5">
-            <p className="text-sm font-medium text-white">{user.name}</p>
+            <p className="text-sm font-medium text-strong">{user.name}</p>
             <p className="font-mono text-[11px] text-muted">{user.email}</p>
           </div>
           <div className="my-1 h-px bg-line" />
-          <button role="menuitem" onClick={signOut} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-fg hover:bg-white/5">
+          <button role="menuitem" onClick={signOut} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-fg hover:bg-overlay/5">
             <Repeat2 className="size-4 text-cyan-300" /> Switch account
           </button>
-          <button role="menuitem" onClick={signOut} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-fg hover:bg-white/5">
+          <button role="menuitem" onClick={signOut} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-fg hover:bg-overlay/5">
             <LogOut className="size-4 text-muted" /> Sign out
           </button>
         </div>

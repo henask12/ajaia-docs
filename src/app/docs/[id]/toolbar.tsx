@@ -78,7 +78,7 @@ export function Toolbar({ editor, onComment }: { editor: Editor; onComment: () =
       <Btn icon={Undo2} label="Undo (Ctrl+Z)" onClick={() => chain().undo().run()} disabled={!s.canUndo} />
       <Btn icon={Redo2} label="Redo (Ctrl+Shift+Z)" onClick={() => chain().redo().run()} disabled={!s.canRedo} />
       <Sep />
-      <div className="flex rounded-lg bg-white/[0.03] p-0.5 ring-1 ring-line" role="group" aria-label="Text style">
+      <div className="flex rounded-lg bg-overlay/[0.03] p-0.5 ring-1 ring-line" role="group" aria-label="Text style">
         {(
           [
             ["paragraph", "Text"],
@@ -94,7 +94,7 @@ export function Toolbar({ editor, onComment }: { editor: Editor; onComment: () =
             title={b === "paragraph" ? "Normal text" : `Heading ${b[1]}`}
             className={clsx(
               "focus-ring rounded-md px-2.5 py-1 font-mono text-[11.5px] transition",
-              s.block === b ? "bg-gradient-to-br from-violet-500/40 to-cyan-500/30 text-white" : "text-muted hover:text-fg",
+              s.block === b ? "bg-gradient-to-br from-violet-500/40 to-cyan-500/30 text-strong" : "text-muted hover:text-fg",
             )}
           >
             {label}
@@ -157,7 +157,7 @@ function Btn({
         "focus-ring grid size-8 place-items-center rounded-lg transition disabled:opacity-30",
         active
           ? "bg-violet-500/20 text-violet-100 shadow-[inset_0_0_0_1px_rgba(167,139,250,0.4),0_0_16px_-4px_rgba(139,92,246,0.7)]"
-          : "text-muted hover:bg-white/5 hover:text-fg",
+          : "text-muted hover:bg-overlay/5 hover:text-fg",
       )}
     >
       <Icon className="size-4" />

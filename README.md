@@ -10,7 +10,7 @@ A lightweight collaborative document editor for a small team: write a doc, bring
 | ![Share dialog](docs/screenshots/04-share-dialog.jpg) | ![Comments as a viewer](docs/screenshots/09-comments-viewer.jpg) |
 | ![Version history](docs/screenshots/10-version-history.jpg) | ![Outline, highlight, word count](docs/screenshots/11-outline-highlight-wordcount.jpg) |
 
-More in [`docs/screenshots/`](docs/screenshots), including live updates, the conflict banner and the read-only viewer.
+More in [`docs/screenshots/`](docs/screenshots), including the light theme, live updates, the conflict banner and the read-only viewer.
 
 ## The product slice
 
@@ -55,6 +55,7 @@ A fresh database is seeded with one **Welcome** document owned by Alice and shar
 - **Presence:** avatars of everyone else who has the document open, with a pencil badge when they're typing ("Bob is editing").
 - **Comments:** select text → **Comment** (or Ctrl+Alt+M). Threaded replies, resolve / re-open, open vs. resolved filter, and highlighted anchors in the text (click one to jump to its thread). **Viewers can comment**, like Google Docs' "commenter". If the commented text is edited away, the thread shows as detached instead of attaching to the wrong words.
 - **Version history:** edits are grouped into sessions per author (like Google Docs). Preview any version and **restore** it; a restore is itself a new entry, so it can be undone. Viewers can browse history; editors can restore.
+- **Light and dark themes:** a sun/moon toggle in the header. It follows the OS setting until you choose, remembers the choice, and is applied before first paint (no flash). Colors are theme tokens, so components never hard-code white or black.
 - **Export:** Markdown (`.md`), standalone web page (`.html`, which Word and Google Docs can open), and **Print / Save as PDF** with a clean black-on-white print layout.
 - **Sharing:** the owner invites people by email as **editor** or **viewer**, can change roles and can revoke access. The dashboard separates **Owned by me** from **Shared with me** and shows who owns each shared doc.
 - **Access control is enforced on the server** for every route. Documents you can't access return 404 rather than 403, so document ids don't leak.

@@ -66,7 +66,7 @@ export function DocMenu({
     }
   }
 
-  const item = "flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm text-fg transition hover:bg-white/5";
+  const item = "flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm text-fg transition hover:bg-overlay/5";
 
   return (
     <div ref={ref} className="relative">
@@ -75,7 +75,7 @@ export function DocMenu({
         aria-label="More actions"
         aria-haspopup="menu"
         aria-expanded={open}
-        className="focus-ring grid size-9 place-items-center rounded-lg text-muted transition hover:bg-white/5 hover:text-fg"
+        className="focus-ring grid size-9 place-items-center rounded-lg text-muted transition hover:bg-overlay/5 hover:text-fg"
       >
         <MoreHorizontal className="size-4.5" />
       </button>

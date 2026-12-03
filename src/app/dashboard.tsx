@@ -59,7 +59,7 @@ export function Dashboard({ user, owned, shared }: { user: User; owned: DocSumma
       <section className="rise flex flex-wrap items-end justify-between gap-6">
         <div>
           <Kicker>Workspace</Kicker>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-strong sm:text-4xl">
             {greeting()}, <span className="gradient-text">{user.name.split(" ")[0]}</span>
           </h1>
           <p className="mt-2 text-muted">
@@ -103,11 +103,11 @@ export function Dashboard({ user, owned, shared }: { user: User; owned: DocSumma
                 onClick={() => setTab(t.id)}
                 className={clsx(
                   "focus-ring flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-sm transition",
-                  tab === t.id ? "bg-white/10 text-white shadow-inner" : "text-muted hover:text-fg",
+                  tab === t.id ? "bg-overlay/10 text-strong shadow-inner" : "text-muted hover:text-fg",
                 )}
               >
                 {t.label}
-                <span className="rounded-md bg-white/5 px-1.5 font-mono text-[10.5px] text-muted">{t.count}</span>
+                <span className="rounded-md bg-overlay/5 px-1.5 font-mono text-[10.5px] text-muted">{t.count}</span>
               </button>
             ))}
           </div>
@@ -161,7 +161,7 @@ function DocCard({ doc, index }: { doc: DocSummary; index: number }) {
         </span>
         <AccessBadge access={doc.access} />
       </div>
-      <h3 className="mt-4 line-clamp-1 font-medium text-white group-hover:text-violet-100">{doc.title}</h3>
+      <h3 className="mt-4 line-clamp-1 font-medium text-strong group-hover:text-violet-100">{doc.title}</h3>
       <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted">
         {doc.excerpt || <span className="italic text-faint">Empty document</span>}
       </p>
@@ -194,7 +194,7 @@ function EmptyState({ tab, searching }: { tab: Tab; searching: boolean }) {
       : "No documents yet. Create one or import a file to get started.";
   return (
     <div className="mt-6 grid place-items-center rounded-2xl border border-dashed border-line-strong px-6 py-16 text-center">
-      <div className="grid size-12 place-items-center rounded-xl bg-white/5 text-faint">
+      <div className="grid size-12 place-items-center rounded-xl bg-overlay/5 text-faint">
         <FileText className="size-5" />
       </div>
       <p className="mt-4 max-w-sm text-sm text-muted">{message}</p>
@@ -246,14 +246,14 @@ function ImportDropzone({ onError }: { onError: (msg: string | null) => void }) 
       aria-label="Import a .txt, .md or .docx file"
       className={clsx(
         "focus-ring flex cursor-pointer items-center gap-4 rounded-2xl border border-dashed px-6 py-5 transition",
-        dragging ? "border-cyan-300/70 bg-cyan-400/10" : "border-line-strong bg-white/[0.02] hover:border-cyan-300/40 hover:bg-white/[0.04]",
+        dragging ? "border-cyan-300/70 bg-cyan-400/10" : "border-line-strong bg-overlay/[0.02] hover:border-cyan-300/40 hover:bg-overlay/[0.04]",
       )}
     >
       <span className="grid size-12 place-items-center rounded-xl bg-cyan-400/10 text-cyan-300 ring-1 ring-cyan-400/20">
         {uploading ? <Loader2 className="size-6 animate-spin" /> : <Upload className="size-6" />}
       </span>
       <span className="min-w-0">
-        <span className="block truncate font-medium text-white">
+        <span className="block truncate font-medium text-strong">
           {uploading ? `Importing ${uploading}…` : "Import a file as a new document"}
         </span>
         <span className="block text-sm text-muted">

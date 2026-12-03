@@ -79,12 +79,12 @@ export function IconToggle({
       title={label}
       className={clsx(
         "focus-ring relative grid size-9 place-items-center rounded-lg transition",
-        active ? "bg-violet-500/20 text-violet-100" : "text-muted hover:bg-white/5 hover:text-fg",
+        active ? "bg-violet-500/20 text-violet-100" : "text-muted hover:bg-overlay/5 hover:text-fg",
       )}
     >
       {children}
       {!!badge && (
-        <span className="absolute -right-0.5 -top-0.5 grid min-w-4 place-items-center rounded-full bg-amber-400 px-1 font-mono text-[9.5px] font-bold leading-4 text-ink-950">
+        <span className="absolute -right-0.5 -top-0.5 grid min-w-4 place-items-center rounded-full bg-amber-400 px-1 font-mono text-[9.5px] font-bold leading-4 text-[#05060a]">
           {badge}
         </span>
       )}
@@ -96,7 +96,7 @@ export function EditorSkeleton() {
   return (
     <div className="space-y-4" aria-hidden>
       {[70, 95, 88, 60].map((w, i) => (
-        <div key={i} className="h-4 animate-pulse rounded bg-white/5" style={{ width: `${w}%` }} />
+        <div key={i} className="h-4 animate-pulse rounded bg-overlay/5" style={{ width: `${w}%` }} />
       ))}
     </div>
   );

@@ -36,7 +36,7 @@ export function SignInPicker({ users }: { users: User[] }) {
             className="glass card-glow focus-ring group flex flex-col items-center rounded-2xl p-6 text-center disabled:opacity-60"
           >
             <Avatar name={u.name} color={u.color} size="lg" />
-            <span className="mt-4 font-medium text-white">{u.name}</span>
+            <span className="mt-4 font-medium text-strong">{u.name}</span>
             <span className="text-sm text-muted">{u.title}</span>
             <span className="mt-1 font-mono text-[11px] text-faint">{u.email}</span>
             <span className="mt-5 inline-flex items-center gap-1.5 text-sm text-violet-200 transition group-hover:gap-2.5 group-hover:text-cyan-200">

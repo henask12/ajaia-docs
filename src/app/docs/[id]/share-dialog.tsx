@@ -80,13 +80,13 @@ export function ShareDialog({ docId, owner, onClose }: { docId: string; owner: O
   }
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 p-4 backdrop-blur-sm" onMouseDown={onClose}>
+    <div className="fixed inset-0 z-50 grid place-items-center scrim p-4 backdrop-blur-sm" onMouseDown={onClose}>
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="share-title"
         onMouseDown={(e) => e.stopPropagation()}
-        className="glass rise w-full max-w-lg rounded-2xl bg-ink-900/90 p-6 shadow-[0_40px_120px_-30px_rgba(139,92,246,0.6)]"
+        className="glass surface-solid rise w-full max-w-lg rounded-2xl p-6 shadow-[0_40px_120px_-30px_rgba(139,92,246,0.6)]"
       >
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
@@ -94,13 +94,13 @@ export function ShareDialog({ docId, owner, onClose }: { docId: string; owner: O
               <Share2 className="size-5" />
             </span>
             <div>
-              <h2 id="share-title" className="font-semibold text-white">
+              <h2 id="share-title" className="font-semibold text-strong">
                 Share document
               </h2>
               <p className="text-sm text-muted">Invite teammates by email</p>
             </div>
           </div>
-          <button onClick={onClose} aria-label="Close" className="focus-ring grid size-8 place-items-center rounded-lg text-muted hover:bg-white/5 hover:text-fg">
+          <button onClick={onClose} aria-label="Close" className="focus-ring grid size-8 place-items-center rounded-lg text-muted hover:bg-overlay/5 hover:text-fg">
             <X className="size-4" />
           </button>
         </div>
@@ -120,7 +120,7 @@ export function ShareDialog({ docId, owner, onClose }: { docId: string; owner: O
             list="share-directory"
             autoFocus
             aria-label="Email address"
-            className="focus-ring min-w-0 flex-1 rounded-xl border border-line bg-white/[0.03] px-3.5 py-2.5 text-sm outline-none placeholder:text-faint focus:border-violet-400/50"
+            className="focus-ring min-w-0 flex-1 rounded-xl border border-line bg-overlay/[0.03] px-3.5 py-2.5 text-sm outline-none placeholder:text-faint focus:border-violet-400/50"
           />
           <datalist id="share-directory">
             {suggestions.map((u) => (
@@ -144,7 +144,7 @@ export function ShareDialog({ docId, owner, onClose }: { docId: string; owner: O
                 key={u.id}
                 onClick={() => invite(u.email, role)}
                 disabled={busy}
-                className="focus-ring flex items-center gap-1.5 rounded-full border border-line bg-white/[0.03] py-0.5 pl-0.5 pr-2.5 text-xs text-fg transition hover:border-violet-400/40"
+                className="focus-ring flex items-center gap-1.5 rounded-full border border-line bg-overlay/[0.03] py-0.5 pl-0.5 pr-2.5 text-xs text-fg transition hover:border-violet-400/40"
               >
                 <Avatar name={u.name} color={u.color} size="sm" className="ring-0" />
                 {u.name.split(" ")[0]}
@@ -189,7 +189,7 @@ function PersonRow({ name, email, color, children }: { name: string; email: stri
     <li className="flex items-center gap-3 px-4 py-2.5">
       <Avatar name={name} color={color} size="sm" />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm text-white">{name}</p>
+        <p className="truncate text-sm text-strong">{name}</p>
         <p className="truncate font-mono text-[11px] text-faint">{email}</p>
       </div>
       <div className="flex items-center gap-1">{children}</div>
@@ -205,7 +205,7 @@ function RoleSelect({ value, onChange, compact }: { value: ShareRole; onChange: 
       aria-label="Access level"
       className={
         compact
-          ? "focus-ring rounded-md bg-transparent px-1.5 py-1 text-xs text-muted outline-none hover:bg-white/5"
+          ? "focus-ring rounded-md bg-transparent px-1.5 py-1 text-xs text-muted outline-none hover:bg-overlay/5"
           : "focus-ring rounded-xl border border-line bg-ink-850 px-2.5 text-sm text-fg outline-none"
       }
     >

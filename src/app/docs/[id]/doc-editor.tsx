@@ -9,6 +9,7 @@ import clsx from "clsx";
 import { ArrowLeft, Eye, GitMerge, History, Loader2, MessageSquare, MessageSquarePlus, RefreshCw, RotateCcw, Share2 } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { AccessBadge, Avatar, Logo } from "@/components/ui";
 import type { User } from "@/db/schema";
 import { api } from "@/lib/api";
@@ -193,7 +194,7 @@ export function DocEditor({ doc, user }: { doc: DocDetail; user: User }) {
     <div className="flex min-h-full flex-1 flex-col">
       <header className="sticky top-0 z-30 border-b border-line bg-ink-950/75 backdrop-blur-xl print:hidden">
         <div className="mx-auto flex h-16 max-w-[1500px] items-center gap-2 px-4 sm:gap-3">
-          <Link href="/" aria-label="Back to workspace" className="focus-ring grid size-9 shrink-0 place-items-center rounded-lg text-muted transition hover:bg-white/5 hover:text-fg">
+          <Link href="/" aria-label="Back to workspace" className="focus-ring grid size-9 shrink-0 place-items-center rounded-lg text-muted transition hover:bg-overlay/5 hover:text-fg">
             <ArrowLeft className="size-4.5" />
           </Link>
           <Link href="/" className="focus-ring hidden shrink-0 rounded-lg md:block">
@@ -211,7 +212,7 @@ export function DocEditor({ doc, user }: { doc: DocDetail; user: User }) {
               readOnly={!canEdit || !!preview}
               maxLength={200}
               aria-label="Document title"
-              className="focus-ring w-full truncate rounded-md bg-transparent px-2 py-1 text-[15px] font-medium text-white outline-none transition hover:bg-white/[0.04] focus:bg-white/[0.05] read-only:hover:bg-transparent"
+              className="focus-ring w-full truncate rounded-md bg-transparent px-2 py-1 text-[15px] font-medium text-strong outline-none transition hover:bg-overlay/[0.04] focus:bg-overlay/[0.05] read-only:hover:bg-transparent"
             />
             <div className="flex items-center gap-2 px-2">
               <SaveIndicator
@@ -258,6 +259,7 @@ export function DocEditor({ doc, user }: { doc: DocDetail; user: User }) {
               </button>
             )}
             <DocMenu docId={doc.id} isOwner={isOwner} beforeExport={autosave.flush} onHistory={() => setPanel("history")} />
+            <ThemeToggle className="hidden sm:grid" />
             <span className="ml-1 hidden sm:block">
               <Avatar name={user.name} color={user.color} size="sm" />
             </span>
@@ -286,7 +288,7 @@ export function DocEditor({ doc, user }: { doc: DocDetail; user: User }) {
                   <strong className="font-semibold">{autosave.conflict.who}</strong> saved a newer version while you were
                   editing. Your changes are kept here and haven&apos;t been saved.
                 </span>
-                <button onClick={loadTheirs} className="focus-ring rounded-lg border border-white/15 px-3 py-1.5 text-xs font-medium text-white hover:bg-white/10">
+                <button onClick={loadTheirs} className="focus-ring rounded-lg border border-overlay/15 px-3 py-1.5 text-xs font-medium text-strong hover:bg-overlay/10">
                   Load their version
                 </button>
                 <button onClick={keepMine} className="btn-primary focus-ring rounded-lg px-3 py-1.5 text-xs font-medium text-white">
@@ -301,7 +303,7 @@ export function DocEditor({ doc, user }: { doc: DocDetail; user: User }) {
                   Previewing <strong>{new Date(preview.updatedAt).toLocaleString("en", { dateStyle: "medium", timeStyle: "short" })}</strong>
                   {preview.author && <> by {preview.author.name}</>} · {describeVersion(preview).text}
                 </span>
-                <button onClick={() => setPreview(null)} className="focus-ring rounded-lg border border-white/15 px-3 py-1.5 text-xs font-medium text-white hover:bg-white/10">
+                <button onClick={() => setPreview(null)} className="focus-ring rounded-lg border border-overlay/15 px-3 py-1.5 text-xs font-medium text-strong hover:bg-overlay/10">
                   Back to current
                 </button>
                 {canEdit && (
@@ -348,7 +350,7 @@ export function DocEditor({ doc, user }: { doc: DocDetail; user: User }) {
         {/* Comments / History side panel: docked on large screens, a drawer on small ones */}
         {panel && (
           <>
-            <div className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm lg:hidden" onClick={() => setPanel(null)} />
+            <div className="fixed inset-0 z-40 scrim backdrop-blur-sm lg:hidden" onClick={() => setPanel(null)} />
             <aside className="glass panel-drawer fixed inset-y-0 right-0 z-50 w-[360px] max-w-[92vw] lg:sticky lg:top-32 lg:z-auto lg:mt-6 lg:h-[calc(100vh-9rem)] lg:max-w-none lg:shrink-0 lg:rounded-2xl print:hidden">
               {panel === "comments" ? (
                 <CommentsPanel

@@ -47,7 +47,7 @@ export function Outline({ editor }: { editor: Editor }) {
               <button
                 onClick={() => scrollToPos(editor, h.pos)}
                 className={clsx(
-                  "focus-ring -ml-px block w-full truncate border-l border-transparent py-1 text-left text-muted transition hover:border-violet-400 hover:text-white",
+                  "focus-ring -ml-px block w-full truncate border-l border-transparent py-1 text-left text-muted transition hover:border-violet-400 hover:text-strong",
                   h.level === 1 && "pl-3 font-medium text-fg",
                   h.level === 2 && "pl-5",
                   h.level === 3 && "pl-7 text-xs",

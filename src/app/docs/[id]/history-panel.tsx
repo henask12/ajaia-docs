@@ -114,11 +114,11 @@ export function HistoryPanel({
                       onClick={() => open(v, isCurrent)}
                       className={clsx(
                         "focus-ring w-full rounded-xl border px-3 py-2.5 text-left transition",
-                        selected ? "border-violet-400/40 bg-violet-500/10" : "border-transparent hover:bg-white/[0.04]",
+                        selected ? "border-violet-400/40 bg-violet-500/10" : "border-transparent hover:bg-overlay/[0.04]",
                       )}
                     >
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-medium text-white">{timeFmt.format(new Date(v.updatedAt))}</span>
+                        <span className="text-sm font-medium text-strong">{timeFmt.format(new Date(v.updatedAt))}</span>
                         {isCurrent && (
                           <span className="rounded-full bg-emerald-400/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-emerald-200">
                             Current
@@ -162,10 +162,10 @@ export function PanelHeader({
   return (
     <div className="flex items-center gap-2 px-4 pb-2 pt-4">
       <Icon className="size-4 text-violet-300" />
-      <h2 className="text-sm font-semibold text-white">{title}</h2>
+      <h2 className="text-sm font-semibold text-strong">{title}</h2>
       <div className="ml-auto flex items-center gap-1">
         {children}
-        <button onClick={onClose} aria-label="Close panel" className="focus-ring grid size-7 place-items-center rounded-md text-muted hover:bg-white/5 hover:text-fg">
+        <button onClick={onClose} aria-label="Close panel" className="focus-ring grid size-7 place-items-center rounded-md text-muted hover:bg-overlay/5 hover:text-fg">
           <X className="size-4" />
         </button>
       </div>

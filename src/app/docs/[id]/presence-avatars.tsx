@@ -23,7 +23,7 @@ export function PresenceAvatars({ viewers }: { viewers: Viewer[] }) {
           <span key={v.id} className="relative">
             <Avatar name={v.name} color={v.color} size="sm" className="!ring-ink-950" />
             {v.editing ? (
-              <span className="absolute -bottom-1 -right-1 grid size-3.5 place-items-center rounded-full bg-cyan-400 text-ink-950 ring-2 ring-ink-950">
+              <span className="absolute -bottom-1 -right-1 grid size-3.5 place-items-center rounded-full bg-cyan-400 text-[#05060a] ring-2 ring-ink-950">
                 <Pencil className="size-2" strokeWidth={3} />
               </span>
             ) : (
@@ -32,7 +32,7 @@ export function PresenceAvatars({ viewers }: { viewers: Viewer[] }) {
           </span>
         ))}
         {extra > 0 && (
-          <span className="grid size-6 place-items-center rounded-full bg-white/10 text-[10px] font-semibold text-fg ring-2 ring-ink-950">
+          <span className="grid size-6 place-items-center rounded-full bg-overlay/10 text-[10px] font-semibold text-fg ring-2 ring-ink-950">
             +{extra}
           </span>
         )}

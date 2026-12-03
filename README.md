@@ -3,6 +3,7 @@
 A lightweight collaborative document editor for a small team: write a doc, bring in existing notes, share it with the right level of access, and work on it together without losing anyone's changes.
 
 **Live demo:** https://ajaia-docs-ivory-three.vercel.app (free hosting: Vercel + Neon Postgres; nothing to install or pay for)
+**Walkthrough video (5 min):** https://www.loom.com/share/6e3b2c037fc94b3aaea8265f083b830f
 
 | | |
 |---|---|

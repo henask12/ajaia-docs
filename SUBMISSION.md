@@ -1,6 +1,7 @@
 # Submission: Ajaia Docs
 
 **Live product:** https://ajaia-docs-ivory-three.vercel.app
+**Walkthrough video:** https://www.loom.com/share/6e3b2c037fc94b3aaea8265f083b830f
 **Source:** this folder (also at https://github.com/henask12/ajaia-docs)
 
 | Item | Location |
@@ -10,7 +11,7 @@
 | Architecture note | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | AI workflow note | [AI_WORKFLOW.md](AI_WORKFLOW.md) |
 | Live product URL | https://ajaia-docs-ivory-three.vercel.app |
-| Walkthrough video URL | [VIDEO_URL.txt](VIDEO_URL.txt) |
+| Walkthrough video URL | https://www.loom.com/share/6e3b2c037fc94b3aaea8265f083b830f (also in [VIDEO_URL.txt](VIDEO_URL.txt)) |
 | Screenshots | [`docs/screenshots/`](docs/screenshots): sign-in, dashboards, editor, share dialog, viewer mode, live update, conflict banner, comments, version history, outline |
 | Sample files for import | [`samples/`](samples): `.md`, `.txt`, `.docx` |
 | Automated tests | [`tests/`](tests): 39 tests, run with `npm test` |

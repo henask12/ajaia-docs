@@ -70,6 +70,16 @@ body {
   -webkit-backdrop-filter: blur(14px) saturate(140%);
 }
 
+/* Glass that must stay readable over content (menus, the mobile drawer). */
+.glass.surface-solid {
+  background: linear-gradient(180deg, rgb(22 26 40 / 0.97), rgb(12 14 22 / 0.97));
+}
+@media (max-width: 1023px) {
+  .glass.panel-drawer {
+    background: linear-gradient(180deg, rgb(22 26 40 / 0.98), rgb(10 12 20 / 0.98));
+  }
+}
+
 .gradient-text {
   background: linear-gradient(90deg, #c4b5fd, #67e8f9);
   -webkit-background-clip: text;
@@ -205,6 +215,83 @@ body {
   background: linear-gradient(90deg, transparent, rgb(139 92 246 / 0.6), transparent);
   margin: 2em 0;
 }
+.doc-prose mark {
+  background: rgb(250 204 21 / 0.28);
+  color: #fff7d6;
+  border-radius: 3px;
+  padding: 0 0.1em;
+  box-shadow: 0 0 14px -4px rgb(250 204 21 / 0.5);
+}
+.doc-prose h1,
+.doc-prose h2,
+.doc-prose h3 {
+  scroll-margin-top: 9rem; /* outline jumps land below the sticky header */
+}
+
+/* Comment anchors (decorations, not stored in the document) */
+.comment-anchor {
+  background: rgb(251 191 36 / 0.13);
+  border-bottom: 2px solid rgb(251 191 36 / 0.55);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.comment-anchor:hover {
+  background: rgb(251 191 36 / 0.22);
+}
+.comment-anchor.is-active {
+  background: rgb(251 191 36 / 0.32);
+  border-bottom-color: rgb(251 191 36);
+}
+
+/* Print / Save as PDF: just the document, black on white */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .app-backdrop {
+    display: none;
+  }
+  .doc-sheet {
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    backdrop-filter: none !important;
+    animation: none !important;
+  }
+  .doc-prose,
+  .doc-prose h1,
+  .doc-prose h2,
+  .doc-prose h3,
+  .doc-prose strong,
+  .doc-prose blockquote {
+    color: #000 !important;
+  }
+  .doc-prose a {
+    color: #1d4ed8 !important;
+  }
+  .doc-prose mark {
+    background: #fde68a !important;
+    color: #000 !important;
+    box-shadow: none;
+  }
+  .doc-prose code,
+  .doc-prose pre {
+    background: #f4f4f5 !important;
+    border-color: #ddd !important;
+    color: #000 !important;
+  }
+  .comment-anchor {
+    background: none !important;
+    border: 0 !important;
+  }
+  .doc-prose li::marker {
+    color: #000;
+  }
+}
+
 .doc-prose p.is-editor-empty:first-child::before {
   content: attr(data-placeholder);
   float: left;

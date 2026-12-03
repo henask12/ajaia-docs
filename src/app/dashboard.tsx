@@ -94,7 +94,7 @@ export function Dashboard({ user, owned, shared }: { user: User; owned: DocSumma
 
       <section className="mt-12">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div role="tablist" className="glass flex rounded-xl p-1">
+          <div role="tablist" className="glass flex max-w-full overflow-x-auto whitespace-nowrap rounded-xl p-1">
             {tabs.map((t) => (
               <button
                 key={t.id}

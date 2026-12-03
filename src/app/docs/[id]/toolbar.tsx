@@ -8,7 +8,9 @@ import {
   AlignRight,
   Bold,
   Code2,
+  Highlighter,
   Italic,
+  MessageSquarePlus,
   Link2,
   List,
   ListOrdered,
@@ -23,7 +25,7 @@ import {
 
 type Block = "paragraph" | "h1" | "h2" | "h3";
 
-export function Toolbar({ editor }: { editor: Editor }) {
+export function Toolbar({ editor, onComment }: { editor: Editor; onComment: () => void }) {
   // Subscribe only to the bits the toolbar renders, so typing stays cheap.
   const s = useEditorState({
     editor,
@@ -32,6 +34,7 @@ export function Toolbar({ editor }: { editor: Editor }) {
       italic: e.isActive("italic"),
       underline: e.isActive("underline"),
       strike: e.isActive("strike"),
+      highlight: e.isActive("highlight"),
       bullet: e.isActive("bulletList"),
       ordered: e.isActive("orderedList"),
       quote: e.isActive("blockquote"),
@@ -67,7 +70,11 @@ export function Toolbar({ editor }: { editor: Editor }) {
   }
 
   return (
-    <div role="toolbar" aria-label="Formatting" className="flex flex-wrap items-center gap-1">
+    <div
+      role="toolbar"
+      aria-label="Formatting"
+      className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none] sm:flex-wrap sm:overflow-visible [&>*]:shrink-0"
+    >
       <Btn icon={Undo2} label="Undo (Ctrl+Z)" onClick={() => chain().undo().run()} disabled={!s.canUndo} />
       <Btn icon={Redo2} label="Redo (Ctrl+Shift+Z)" onClick={() => chain().redo().run()} disabled={!s.canRedo} />
       <Sep />
@@ -99,6 +106,7 @@ export function Toolbar({ editor }: { editor: Editor }) {
       <Btn icon={Italic} label="Italic (Ctrl+I)" active={s.italic} onClick={() => chain().toggleItalic().run()} />
       <Btn icon={Underline} label="Underline (Ctrl+U)" active={s.underline} onClick={() => chain().toggleUnderline().run()} />
       <Btn icon={Strikethrough} label="Strikethrough" active={s.strike} onClick={() => chain().toggleStrike().run()} />
+      <Btn icon={Highlighter} label="Highlight (Ctrl+Shift+H)" active={s.highlight} onClick={() => chain().toggleHighlight().run()} />
       <Btn icon={Link2} label={s.link ? "Remove link" : "Add link"} active={s.link} onClick={toggleLink} />
       <Sep />
       <Btn icon={List} label="Bulleted list" active={s.bullet} onClick={() => chain().toggleBulletList().run()} />
@@ -110,6 +118,16 @@ export function Toolbar({ editor }: { editor: Editor }) {
       <Btn icon={AlignLeft} label="Align left" active={s.left} onClick={() => chain().setTextAlign("left").run()} />
       <Btn icon={AlignCenter} label="Align center" active={s.center} onClick={() => chain().setTextAlign("center").run()} />
       <Btn icon={AlignRight} label="Align right" active={s.right} onClick={() => chain().setTextAlign("right").run()} />
+      <Sep />
+      <button
+        type="button"
+        onMouseDown={(e) => e.preventDefault()}
+        onClick={onComment}
+        title="Comment on selection (Ctrl+Alt+M)"
+        className="focus-ring flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs text-amber-200 transition hover:bg-amber-400/10"
+      >
+        <MessageSquarePlus className="size-4" /> Comment
+      </button>
     </div>
   );
 }

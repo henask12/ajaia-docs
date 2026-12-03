@@ -60,7 +60,7 @@ function UserMenu({ user }: { user: User }) {
         <ChevronDown className="size-3.5 text-muted" />
       </button>
       {open && (
-        <div role="menu" className="glass rise absolute right-0 mt-2 w-64 rounded-xl p-1.5 shadow-2xl shadow-black/60">
+        <div role="menu" className="glass surface-solid rise absolute right-0 z-50 mt-2 w-64 rounded-xl p-1.5 shadow-2xl shadow-black/60">
           <div className="px-3 py-2.5">
             <p className="text-sm font-medium text-white">{user.name}</p>
             <p className="font-mono text-[11px] text-muted">{user.email}</p>

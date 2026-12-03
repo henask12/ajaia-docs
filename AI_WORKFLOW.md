@@ -1,7 +1,5 @@
 # AI workflow note
 
-> Review and edit this note so it reflects your own experience. The facts below come from the actual build session.
-
 ## Tools used
 
 - **Claude Code** (desktop app) as a pair programmer: planning, scaffolding, writing most of the first-draft code, running tests and builds, and driving a browser to check the app.
@@ -22,11 +20,26 @@
 - **Improved import titles** after seeing an imported Markdown file titled `product brief`: a leading H1 now becomes the title.
 - **Added a seeded, pre-shared welcome document** so reviewers see sharing working without setup. It's kept out of the test database so tests stay deterministic.
 - **Picked optimistic concurrency over Yjs/WebSockets** for conflict handling. AI could have scaffolded a CRDT setup, but it needs a stateful socket server that free serverless hosting can't run. A version-checked atomic UPDATE plus polling delivers the user-facing outcome (no silent overwrites, live-ish updates) within the timebox.
+- **Hardened the database bootstrap for serverless before the first deploy.** Several Vercel instances can cold-start at once and race on `CREATE TABLE`. Setup now runs in one transaction behind a Postgres advisory lock.
+- **Fixed mobile layout bugs found by testing the live site at phone width.** The "Owner" badge was meant to hide on small screens, but two conflicting Tailwind display classes kept it visible. That squeezed the title to "Welco…" and wrapped the save status over three lines. The editor toolbar also took three rows. Fixed with a wrapper element, an icon-only Share button and a single swipeable toolbar row.
+- **Caught a comment-anchoring bug by testing, not by trusting the design.** The first version re-found comments by quote plus occurrence number. In the browser, renaming "This document" made the comment jump to a different "a document" further down. I replaced it with context-scored matching (stored prefix and suffix, as annotation tools do) and added the exact scenario as a regression test.
+- **Kept comments out of the document content.** The obvious AI-suggested approach is a Tiptap "comment mark" stored in the HTML. I rejected it because commenting would then be an edit: viewers couldn't comment, every comment would bump the version, and it could trigger conflicts. Decorations over text anchors keep comments separate.
+- **Merged three polling loops into one heartbeat.** Presence, live updates and comment sync each wanted their own poll. One 4-second request now carries all three signals, and the full document is fetched only when its version changes.
+- **Fixed what React's lint rules flagged** (`set-state-in-effect`) by deriving state during render and setting state only in async callbacks, instead of suppressing the rule.
+- **A visual bug found by looking:** the mobile comments drawer was see-through because a custom `.glass` background overrode Tailwind's background color. Fixed with an explicit solid surface for drawers and menus.
 - **Didn't take a false alarm at face value:** during browser testing, markdown shortcuts seemed broken. Inspecting the editor DOM showed the cause was synthetic input from the automation, not the app. Real key presses and toolbar actions behaved correctly.
+
+## Judgment calls AI couldn't make for me
+
+- **Scope.** AI made extra features cheap to produce, which is exactly when scope discipline matters. I held the line at "core complete, deployed and verified first", then added stretch items only where they reused existing pieces (the version counter, the heartbeat, the permission matrix). I stopped before anything needing new infrastructure: CRDT editing, real auth, file storage.
+- **Maintainability over speed.** Once the editor component grew past ~700 lines, I had it split into focused hooks (`use-autosave`, `use-collaboration`, `use-comments`, `use-selection-quote`) and re-ran every flow in the browser afterwards. A refactor that isn't re-verified isn't finished.
 
 ## How I verified correctness and quality
 
 - Conflict flow verified in the browser: a remote save appeared in an open editor with a toast; a concurrent edit produced the 409 banner; both "Load their version" and "Keep mine" were checked against what the server stored.
-- `npm test` (19 tests: permission matrix, service layer against real Postgres semantics, import conversions and rejections), `tsc --noEmit`, ESLint, and `next build`, all passing.
+- `npm test` (39 tests, previously 19: permission matrix, service layer against real Postgres semantics, import conversions and rejections), `tsc --noEmit`, ESLint, and `next build`, all passing.
 - Manual end-to-end runs in a browser for each user: create → format → reload (HTML compared before and after), share as viewer → read-only UI plus API 403, upgrade to editor, unshared user → 404 page, import `.md` with an embedded `<script>` → stripped.
+- **Stretch features verified in the browser** against a fresh local database (so live demo data stayed untouched). I simulated a second and third user with real session cookies from a script to check presence avatars and live updates, commented as a viewer, replied, resolved, previewed and restored history, checked export downloads, and checked the desktop, wide and phone layouts.
+- **Live deployment tested end to end** (not just localhost): UI flows as all three users, plus direct API probes. Viewer edit, share and delete → 403; no access → 404; signed out → 401; stale save → 409; bad id, empty title and non-JSON body → 400; `.md`/`.txt`/`.docx` import → 201; `.png` and empty files → 400. Test data was removed afterwards.
+- **UX quality:** checked at desktop and phone (375 px) widths for overflow and layout, and confirmed empty, error, loading and read-only states each render something deliberate.
 - Security review of the critical paths: authorization lives only in `server/documents.ts`, and every write is sanitized against an allowlist.
